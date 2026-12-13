@@ -6,8 +6,9 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
-from checks import change, check, checked_reply, create, read, session
+from checks import change, check, checked_reply, create, read, session, verify_done
 from revoke import revoke
 
 
@@ -55,6 +56,36 @@ def replies(path):
     return list(invalid)
 
 
+def blocked_readback(path):
+    """Block only the test client's read after a real DONE has arrived."""
+    key = create(path)
+    busy = []
+
+    def behind_lock(db_path, reply_key, value):
+        check((db_path, reply_key, value) == (path, key, 1))
+        with closing(sqlite3.connect(path)) as blocker:
+            check(blocker.execute("PRAGMA journal_mode").fetchone() == ("delete",))
+            blocker.execute("BEGIN EXCLUSIVE")
+            try:
+                verify_done(db_path, reply_key, value, timeout=0)
+            except sqlite3.OperationalError as exc:
+                check(exc.sqlite_errorcode == sqlite3.SQLITE_BUSY)
+                busy.append(exc.sqlite_errorname)
+                raise
+
+    # Insert a scheduling barrier. Neither the reply nor the SQL error is mocked.
+    with session(path) as call, patch("checks.verify_done", behind_lock):
+        outcome = call("commit", key)
+    check(busy == ["SQLITE_BUSY"] and outcome == "UNKNOWN", "Unverified success")
+    before = read(path)
+    check(before == {"n": 1, "receipts": 1, "log": [("B", 1, 2)]})
+    with session(path) as fresh:
+        recovered = fresh("status", key)
+        repeat = fresh("commit", key)
+    check(recovered == repeat == "DONE" and read(path) == before)
+    return [busy[0], outcome, recovered, repeat, before["n"]]
+
+
 DAMAGE = {
     "lost_receipt": "DELETE FROM receipt",
     "wrong_key": "UPDATE receipt SET key='other'",
@@ -99,6 +130,7 @@ if __name__ == "__main__":
     with TemporaryDirectory() as root:
         base = Path(root)
         rejected = replies(base / "control.db")
+        readback = blocked_readback(base / "readback.db")
         unknown = []
         for name, sql in DAMAGE.items():
             damaged(base / f"{name}.db", name, sql)
@@ -115,6 +147,7 @@ if __name__ == "__main__":
             {
                 "author": "OpenAI Codex / Execution guard WORKER",
                 "rejected": rejected,
+                "readback": readback,
                 "unchanged": unknown,
                 "missing_trigger": "rolled_back",
             },

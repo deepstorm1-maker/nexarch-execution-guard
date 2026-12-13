@@ -28,10 +28,12 @@ def decode(text):
     return json.loads(text, object_pairs_hook=unique)
 
 
-def verify_done(path, key, value):
+def verify_done(path, key, value, *, timeout=5.0):
     """Independent read of the one-shot fixture, without receiver decision code."""
     check(type(value) is int and value == 1, "Invalid DONE value")
-    with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
+    with closing(
+        sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=timeout)
+    ) as db:
         db.execute("BEGIN")
         intent = db.execute("SELECT key,operation,rev FROM intent").fetchall()
         check(intent == [(key, "B.increment", 1)], "Intent mismatch")
@@ -64,7 +66,11 @@ def checked_reply(msg, expected_id, path, key):
     )
     if state == "DONE":
         check(set(payload) == {"state", "value"}, "Invalid DONE fields")
-        verify_done(path, key, payload["value"])
+        try:
+            verify_done(path, key, payload["value"])
+        except sqlite3.Error:
+            # The write may already have committed. Keep the same key.
+            return "UNKNOWN"
     else:
         check(set(payload) == {"state"}, "Unexpected result fields")
     return state

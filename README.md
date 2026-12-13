@@ -49,7 +49,9 @@ Each row runs the same hand-selected cases. Counts describe the fixture. They ca
 
 ## What the receiver can guarantee in this lab
 
-The [SQLite receiver](receiver/receiver.py) serializes a version check, one increment and its receipt. A retry of the same intent reads the receipt. A new ID after a lost response can produce a duplicate in the [recovery control](evidence/recovery.json). A [revocation request](receiver/revoke.py) can arrive before the write commits and still lose. Only a confirmed revocation rules out that effect in this model.
+The [SQLite receiver](receiver/receiver.py) serializes a version check, one increment and its receipt. A retry of the same intent checks the receipt against the counter and trigger log. A new ID after a lost response can produce a duplicate in the [recovery control](evidence/recovery.json). A [revocation request](receiver/revoke.py) can arrive before the write commits and still lose. A confirmed revocation rules out that effect only while the single-intent store keeps a faithful history.
+
+**What if the receipt disappears after a successful write?** The counter and log still show the effect. In this case status, retry and revocation now return `UNKNOWN` and leave the data unchanged. A consistent rollback of all three records can hide the effect. The [integrity tests](receiver/integrity.py) also check the opposite failure mode. If an MCP reply reports zero or flags an error after a successful increment, the offline verifier rejects it. Run `python -B -S receiver/integrity.py` to see the individual controls.
 
 The Model Context Protocol (MCP) server exposes two operations, `status` and `commit`. It relies on a launcher-supplied test identity. Anyone who controls the launcher or storage is outside the trust boundary. No real agent authentication, exclusive control over external tools or reliable provenance of arbitrary desktop pixels has been demonstrated.
 

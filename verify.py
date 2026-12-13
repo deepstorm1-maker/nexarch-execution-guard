@@ -67,6 +67,31 @@ def compare_matrix(out):
     )
 
 
+def check_integrity():
+    report = json.loads(run("receiver", "integrity.py"))
+    require(
+        report["rejected"] == ["zero", "boolean_value", "error_flag", "numeric_flag"],
+        "MCP reply controls",
+    )
+    require(
+        report["unchanged"]
+        == [
+            "lost_receipt",
+            "wrong_key",
+            "wrong_operation",
+            "wrong_revision",
+            "wrong_value",
+            "lost_log",
+            "wrong_counter",
+        ],
+        "storage controls",
+    )
+    require(report["missing_trigger"] == "rolled_back", "incomplete write")
+    print(
+        "PASS  Same-key restart, 4 rejected replies, 7 inconsistent stores and 1 rollback"
+    )
+
+
 def compare_races():
     saved = reference("races.json")
     fresh = json.loads(run("receiver", "experiment.py"))
@@ -125,6 +150,7 @@ def main():
         if artifact == "checks.json":
             require(len(result["tests"]) == 13, "MCP cases")
         print("PASS ", artifact)
+    check_integrity()
     compare_races()
     print(
         "PASS  Offline reproduction complete. Optional archive and Codex probes excluded."

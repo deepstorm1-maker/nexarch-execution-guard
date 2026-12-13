@@ -70,6 +70,13 @@ def compare_matrix(out):
 def check_integrity():
     report = json.loads(run("receiver", "integrity.py"))
     require(
+        report["readback"] == ["SQLITE_BUSY", "UNKNOWN", "DONE", "DONE", 1],
+        "blocked readback and same-key recovery",
+    )
+    print(
+        "PASS  Blocked readback returned UNKNOWN. Same-key recovery found one effect."
+    )
+    require(
         report["rejected"] == ["zero", "boolean_value", "error_flag", "numeric_flag"],
         "MCP reply controls",
     )

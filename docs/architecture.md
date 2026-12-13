@@ -28,9 +28,11 @@ Versions in this diagram are illustrative. With an unconditional write, the last
 The [fixture owner](../receiver/receiver.py) creates a single intent for B.increment with an expected revision, a random key and a ten-minute lifetime. The [stdio adapter](../receiver/server.py) exposes only status and commit. Clients cannot issue intents or specify a destination. The adapter implements a small subset of MCP for experiments.
 
 1. Begin a write transaction and look up the intent and owner.
-2. Return an existing matching receipt before evaluating expiry or revocation. A completed effect remains completed.
+2. Read the receipt, counter and trigger log in the same transaction. Return DONE for a matching completed effect before evaluating expiry or revocation. Stop on contradictory evidence.
 3. For an outstanding operation, require an active authorization, the expected version and the test surface B.
-4. Increment B, advance its version and insert the receipt in the same transaction. An SQLite trigger records the update. A separate connection reads the journal after the test.
+4. Increment B, advance its version and insert the receipt in the same transaction. An SQLite trigger records the update. Check that all three records agree before committing. A missing trigger row causes a rollback.
+
+The [test client](../receiver/checks.py) checks each stdio tool reply against the lab's message format and error flag. For DONE it opens a separate read-only transaction and compares the requested key, operation, starting revision and reported integer value with the intent, receipt, target and log. It uses its own queries. This extra check runs after delivery. A rejected reply can accompany a committed effect.
 
 The local process launcher supplies a label for A or B. With an explicitly transferable key, either label can commit. With an owner-bound key, the other label is denied. This tests matching a supplied label. Real client authentication is outside the experiment.
 
@@ -40,10 +42,17 @@ The local process launcher supplies a label for A or B. With an explicitly trans
 |---|---|
 | Lost response, transaction rolled back | Check status with the same ID. PENDING can still race another writer |
 | Lost response, receipt present | Read DONE and the recorded value |
+| DONE received, test client cannot read the store | Treat the result as UNKNOWN. Check the original key when access returns |
 | Confirmed REVOKED | Refuse that outstanding intent |
-| Missing database, failed validation of journal availability or timeout | Stop on UNKNOWN and reconcile using the same ID |
+| Missing database, contradictory records or lock timeout | Stop on UNKNOWN. Preserve the key for investigation |
 
-Creating a new ID after a missing response can duplicate an effect. The test controller retains the key across child restarts. Loss of that key, rollback of the database, intentional record edits and independent external services remain out of scope. The trigger shares the database transaction and cannot detect a dishonest database.
+Creating a new ID after a missing response can duplicate an effect. The test controller retains the key across child restarts. Loss of that key, rollback of the database and independent external services remain out of scope.
+
+### A lost receipt differs from a lost reply
+
+The [negative controls](../receiver/integrity.py) deliberately damage disposable data after a confirmed write. For example, removing the receipt leaves B at 1 and a trigger row for revision 2. The owner can no longer certify revocation. Revocation, status and a same-key retry all return UNKNOWN without changing any of the four tables. An inconsistent receipt operation or revision now produces UNKNOWN as well, replacing the earlier CONFLICT response in this fixture.
+
+This works because the database represents exactly one intent and one possible increment. The trigger log has no per-intent key. Multiple operations would need a reliable association between effects and intents. The records share one database, so consistent history loss can be indistinguishable from an untouched store.
 
 ### Revocation
 
@@ -59,6 +68,7 @@ The [race harness](../receiver/experiment.py) uses a rollback journal and a read
 | Every writer observes the same policy | An alternate writer can ignore the verifier |
 | The receiver routes honestly | An acknowledged action can reach another destination |
 | All relevant changes advance the version | A stale observation may appear current |
+| The single-intent store retains a faithful history | A consistent restore of old data can erase every trace of a write |
 | Meaning and authorization of the operation are correct | A validly routed action can still be the wrong task |
 
 The tests exercise disposable data. Keep these servers out of production. There is no global interception, isolated operator identity, countermeasure for arbitrary malicious UI content or assurance against prior disclosure of unrelated pixels.

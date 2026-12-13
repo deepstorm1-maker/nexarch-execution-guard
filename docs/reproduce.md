@@ -18,9 +18,18 @@ The [runner](../verify.py) needs only the standard library. It runs unit tests a
 | `python -B policies/replay.py` | [replay.json](../evidence/replay.json) | Reads the saved audit labels. With no trusted origin all 11 are refused |
 | `python -B policies/recovery.py` | [recovery.json](../evidence/recovery.json) | Compare new vs stable ID, two workers and changed operation conflicts |
 | `python -B receiver/checks.py` | [checks.json](../evidence/checks.json) | 13 scenarios including interruption, missing storage and transferred keys |
+| `python -B -S receiver/integrity.py` | [Controls](../receiver/integrity.py) and [required results](../verify.py) | Same-key retry and restart, four rejected replies, seven inconsistent stores and one rollback |
 | `python -B receiver/experiment.py` | [races.json](../evidence/races.json) | Compare the first five fixed schedules, then validate each of 20 paired starts |
 
 The timing measurement covers 1,000 clean cycles after 100 warmups. It excludes SQLite, process startup, MCP calls, real images and model inference. Paired starts can yield different counts on the same machine. The checker verifies each terminal state and its journal, including after a server restart, and recounts the winners. In the archived run all 20 paired starts ended in revocation. A different split also passes if every result is consistent.
+
+### Check the receiver independently
+
+The integrity run commits once, repeats the same key and checks status and commit through a fresh stdio process. A separate decoder test supplies a successful reply and four single-field changes. It must reject zero and a Boolean as the returned value, and reject both a true error flag and a numeric zero in place of a Boolean flag.
+
+The readback control takes an exclusive SQLite lock after the client receives DONE and before it reads the receipt. The real read with a zero timeout encounters SQLITE_BUSY. The report lists the error, the client's UNKNOWN, status and retry after restart (both DONE), and the final counter (1). The client never issues a new key.
+
+Each storage control starts from its own committed operation. The tests remove the receipt, change its key, operation, revision or value, remove the trigger log or change the counter. They require a failed client cross-check, UNKNOWN from owner revocation, status and retry, and unchanged table contents. A final control removes the trigger before the first write and checks rollback. These are artificial consistency faults in temporary fixtures. The existing crash and race tests run separately.
 
 ### Trace one case
 

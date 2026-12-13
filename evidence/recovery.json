@@ -1,0 +1,114 @@
+{
+  "author": "OpenAI Codex / Execution guard WORKER",
+  "trials": [
+    {
+      "loss": "before",
+      "identity": "fresh",
+      "ack": "UNKNOWN",
+      "before_restart": {
+        "count": 0,
+        "log": []
+      },
+      "new_process": "APPLIED",
+      "final": {
+        "count": 1,
+        "log": [
+          [
+            "B",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "loss": "after",
+      "identity": "fresh",
+      "ack": "UNKNOWN",
+      "before_restart": {
+        "count": 1,
+        "log": [
+          [
+            "B",
+            1
+          ]
+        ]
+      },
+      "new_process": "APPLIED",
+      "final": {
+        "count": 2,
+        "log": [
+          [
+            "B",
+            1
+          ],
+          [
+            "B",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "loss": "before",
+      "identity": "stable",
+      "ack": "UNKNOWN",
+      "before_restart": {
+        "count": 0,
+        "log": []
+      },
+      "new_process": "APPLIED",
+      "final": {
+        "count": 1,
+        "log": [
+          [
+            "B",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "loss": "after",
+      "identity": "stable",
+      "ack": "UNKNOWN",
+      "before_restart": {
+        "count": 1,
+        "log": [
+          [
+            "B",
+            1
+          ]
+        ]
+      },
+      "new_process": "RESTORED",
+      "final": {
+        "count": 1,
+        "log": [
+          [
+            "B",
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "additional": {
+    "two_workers": [
+      "APPLIED",
+      "RESTORED"
+    ],
+    "conflicts": {
+      "A.increment": "CONFLICT",
+      "B.increment_by_two": "CONFLICT"
+    },
+    "final": {
+      "count": 1,
+      "log": [
+        [
+          "B",
+          1
+        ]
+      ]
+    }
+  }
+}

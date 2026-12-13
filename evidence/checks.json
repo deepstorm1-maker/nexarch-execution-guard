@@ -1,0 +1,202 @@
+{
+  "author": "OpenAI Codex / Execution guard WORKER",
+  "tests": {
+    "mid": {
+      "first": "NO_REPLY",
+      "recovery": "PENDING",
+      "before_retry": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      },
+      "repeat": "DONE",
+      "final": {
+        "n": 1,
+        "receipts": 1,
+        "log": [
+          [
+            "B",
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    "after": {
+      "first": "NO_REPLY",
+      "recovery": "DONE",
+      "before_retry": {
+        "n": 1,
+        "receipts": 1,
+        "log": [
+          [
+            "B",
+            1,
+            2
+          ]
+        ]
+      },
+      "repeat": "DONE",
+      "final": {
+        "n": 1,
+        "receipts": 1,
+        "log": [
+          [
+            "B",
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    "parallel": {
+      "responses": [
+        "DONE",
+        "DONE"
+      ],
+      "final": {
+        "n": 1,
+        "receipts": 1,
+        "log": [
+          [
+            "B",
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    "after_revoke": {
+      "recovery": "DONE",
+      "final": {
+        "n": 1,
+        "receipts": 1,
+        "log": [
+          [
+            "B",
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    "missing": {
+      "results": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "final": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      }
+    },
+    "invalid": {
+      "results": [
+        "UNRECOGNIZED",
+        -32602,
+        -32602,
+        -32602
+      ],
+      "final": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      }
+    },
+    "cancel": {
+      "result": "REVOKED",
+      "final": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      }
+    },
+    "expire": {
+      "result": "EXPIRED",
+      "final": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      }
+    },
+    "wrong": {
+      "result": "STALE",
+      "final": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      }
+    },
+    "aba": {
+      "result": "STALE",
+      "final": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      }
+    },
+    "no_receipt_table": {
+      "result": "UNKNOWN",
+      "final": {
+        "n": 0,
+        "receipts": null,
+        "log": []
+      }
+    },
+    "bearer": {
+      "client_supplied_identity": -32602,
+      "other_client": [
+        "PENDING",
+        "DONE"
+      ],
+      "after_other": {
+        "n": 1,
+        "receipts": 1,
+        "log": [
+          [
+            "B",
+            1,
+            2
+          ]
+        ]
+      },
+      "owner_reconnect": "DONE",
+      "final": {
+        "n": 1,
+        "receipts": 1,
+        "log": [
+          [
+            "B",
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    "binding": {
+      "client_supplied_identity": -32602,
+      "other_client": [
+        "DENIED",
+        "DENIED"
+      ],
+      "after_other": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      },
+      "owner_reconnect": "DONE",
+      "final": {
+        "n": 1,
+        "receipts": 1,
+        "log": [
+          [
+            "B",
+            1,
+            2
+          ]
+        ]
+      }
+    }
+  }
+}

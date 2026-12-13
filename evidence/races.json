@@ -1,0 +1,379 @@
+{
+  "author": "OpenAI Codex / Execution guard WORKER",
+  "sqlite": "3.53.1",
+  "paired_starts": {
+    "REVOKED": 20
+  },
+  "runs": [
+    {
+      "case": "writer_first",
+      "cancel_before_commit": "UNKNOWN",
+      "reader_n": 0,
+      "actor": "DONE",
+      "status_before_resolution": "DONE",
+      "owner_resolution": "DONE",
+      "status": "DONE",
+      "retry": "DONE",
+      "owner_retry": "DONE",
+      "journal": {
+        "n": 1,
+        "receipts": 1,
+        "log": [
+          [
+            "B",
+            1,
+            2
+          ]
+        ]
+      },
+      "cancel_flag": 0
+    },
+    {
+      "case": "writer_wait_timeout",
+      "cancel_before_commit": "UNKNOWN",
+      "reader_n": 0,
+      "actor": "UNKNOWN",
+      "status_before_resolution": "PENDING",
+      "owner_resolution": "REVOKED",
+      "status": "REVOKED",
+      "retry": "REVOKED",
+      "owner_retry": "REVOKED",
+      "journal": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      },
+      "cancel_flag": 1
+    },
+    {
+      "case": "cancel_first",
+      "actor": "UNKNOWN",
+      "owner_resolution": "REVOKED",
+      "status": "REVOKED",
+      "retry": "REVOKED",
+      "owner_retry": "REVOKED",
+      "journal": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      },
+      "cancel_flag": 1
+    },
+    {
+      "case": "cancel_rollback",
+      "cancel_failed": "UNKNOWN",
+      "after_rollback": "PENDING",
+      "owner_resolution": "REVOKED",
+      "status": "REVOKED",
+      "retry": "REVOKED",
+      "owner_retry": "REVOKED",
+      "journal": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      },
+      "cancel_flag": 1
+    },
+    {
+      "case": "simple_flag",
+      "actor": "DONE",
+      "updated_rows": 1,
+      "owner_resolution": "DONE",
+      "status": "DONE",
+      "retry": "DONE",
+      "owner_retry": "DONE",
+      "journal": {
+        "n": 1,
+        "receipts": 1,
+        "log": [
+          [
+            "B",
+            1,
+            2
+          ]
+        ]
+      },
+      "cancel_flag": 1
+    },
+    {
+      "case": "race",
+      "actor": "REVOKED",
+      "owner_resolution": "REVOKED",
+      "status": "REVOKED",
+      "retry": "REVOKED",
+      "owner_retry": "REVOKED",
+      "journal": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      },
+      "cancel_flag": 1
+    },
+    {
+      "case": "race",
+      "actor": "REVOKED",
+      "owner_resolution": "REVOKED",
+      "status": "REVOKED",
+      "retry": "REVOKED",
+      "owner_retry": "REVOKED",
+      "journal": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      },
+      "cancel_flag": 1
+    },
+    {
+      "case": "race",
+      "actor": "REVOKED",
+      "owner_resolution": "REVOKED",
+      "status": "REVOKED",
+      "retry": "REVOKED",
+      "owner_retry": "REVOKED",
+      "journal": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      },
+      "cancel_flag": 1
+    },
+    {
+      "case": "race",
+      "actor": "REVOKED",
+      "owner_resolution": "REVOKED",
+      "status": "REVOKED",
+      "retry": "REVOKED",
+      "owner_retry": "REVOKED",
+      "journal": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      },
+      "cancel_flag": 1
+    },
+    {
+      "case": "race",
+      "actor": "REVOKED",
+      "owner_resolution": "REVOKED",
+      "status": "REVOKED",
+      "retry": "REVOKED",
+      "owner_retry": "REVOKED",
+      "journal": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      },
+      "cancel_flag": 1
+    },
+    {
+      "case": "race",
+      "actor": "REVOKED",
+      "owner_resolution": "REVOKED",
+      "status": "REVOKED",
+      "retry": "REVOKED",
+      "owner_retry": "REVOKED",
+      "journal": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      },
+      "cancel_flag": 1
+    },
+    {
+      "case": "race",
+      "actor": "REVOKED",
+      "owner_resolution": "REVOKED",
+      "status": "REVOKED",
+      "retry": "REVOKED",
+      "owner_retry": "REVOKED",
+      "journal": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      },
+      "cancel_flag": 1
+    },
+    {
+      "case": "race",
+      "actor": "REVOKED",
+      "owner_resolution": "REVOKED",
+      "status": "REVOKED",
+      "retry": "REVOKED",
+      "owner_retry": "REVOKED",
+      "journal": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      },
+      "cancel_flag": 1
+    },
+    {
+      "case": "race",
+      "actor": "REVOKED",
+      "owner_resolution": "REVOKED",
+      "status": "REVOKED",
+      "retry": "REVOKED",
+      "owner_retry": "REVOKED",
+      "journal": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      },
+      "cancel_flag": 1
+    },
+    {
+      "case": "race",
+      "actor": "REVOKED",
+      "owner_resolution": "REVOKED",
+      "status": "REVOKED",
+      "retry": "REVOKED",
+      "owner_retry": "REVOKED",
+      "journal": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      },
+      "cancel_flag": 1
+    },
+    {
+      "case": "race",
+      "actor": "REVOKED",
+      "owner_resolution": "REVOKED",
+      "status": "REVOKED",
+      "retry": "REVOKED",
+      "owner_retry": "REVOKED",
+      "journal": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      },
+      "cancel_flag": 1
+    },
+    {
+      "case": "race",
+      "actor": "REVOKED",
+      "owner_resolution": "REVOKED",
+      "status": "REVOKED",
+      "retry": "REVOKED",
+      "owner_retry": "REVOKED",
+      "journal": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      },
+      "cancel_flag": 1
+    },
+    {
+      "case": "race",
+      "actor": "REVOKED",
+      "owner_resolution": "REVOKED",
+      "status": "REVOKED",
+      "retry": "REVOKED",
+      "owner_retry": "REVOKED",
+      "journal": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      },
+      "cancel_flag": 1
+    },
+    {
+      "case": "race",
+      "actor": "REVOKED",
+      "owner_resolution": "REVOKED",
+      "status": "REVOKED",
+      "retry": "REVOKED",
+      "owner_retry": "REVOKED",
+      "journal": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      },
+      "cancel_flag": 1
+    },
+    {
+      "case": "race",
+      "actor": "REVOKED",
+      "owner_resolution": "REVOKED",
+      "status": "REVOKED",
+      "retry": "REVOKED",
+      "owner_retry": "REVOKED",
+      "journal": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      },
+      "cancel_flag": 1
+    },
+    {
+      "case": "race",
+      "actor": "REVOKED",
+      "owner_resolution": "REVOKED",
+      "status": "REVOKED",
+      "retry": "REVOKED",
+      "owner_retry": "REVOKED",
+      "journal": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      },
+      "cancel_flag": 1
+    },
+    {
+      "case": "race",
+      "actor": "REVOKED",
+      "owner_resolution": "REVOKED",
+      "status": "REVOKED",
+      "retry": "REVOKED",
+      "owner_retry": "REVOKED",
+      "journal": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      },
+      "cancel_flag": 1
+    },
+    {
+      "case": "race",
+      "actor": "REVOKED",
+      "owner_resolution": "REVOKED",
+      "status": "REVOKED",
+      "retry": "REVOKED",
+      "owner_retry": "REVOKED",
+      "journal": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      },
+      "cancel_flag": 1
+    },
+    {
+      "case": "race",
+      "actor": "REVOKED",
+      "owner_resolution": "REVOKED",
+      "status": "REVOKED",
+      "retry": "REVOKED",
+      "owner_retry": "REVOKED",
+      "journal": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      },
+      "cancel_flag": 1
+    },
+    {
+      "case": "race",
+      "actor": "REVOKED",
+      "owner_resolution": "REVOKED",
+      "status": "REVOKED",
+      "retry": "REVOKED",
+      "owner_retry": "REVOKED",
+      "journal": {
+        "n": 0,
+        "receipts": 0,
+        "log": []
+      },
+      "cancel_flag": 1
+    }
+  ]
+}

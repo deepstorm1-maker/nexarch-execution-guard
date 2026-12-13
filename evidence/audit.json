@@ -1,0 +1,141 @@
+{
+  "author": "OpenAI Codex / Execution guard WORKER",
+  "archive": "1b725b8f02af1ca36d7a36b03f5a2b9726877b98203d6c7e937e24ac43cc5bfa",
+  "manifest_checked": 4,
+  "calls": 21,
+  "unique_frames": 6,
+  "frames": [
+    {
+      "line": 2315,
+      "target": "A",
+      "ax": "A",
+      "observed": "B",
+      "votes": {
+        "A": 0,
+        "B": 152
+      },
+      "sha256": "bb3edffa111f10756f3117e124f4a34b2a03bf241d2134c3b9ab3d05df6c0ca0",
+      "match": false
+    },
+    {
+      "line": 2315,
+      "target": "B",
+      "ax": "B",
+      "observed": "B",
+      "votes": {
+        "A": 0,
+        "B": 152
+      },
+      "sha256": "017098dcce2bebf276a5172211d210307dd80e7638df38799cb333c617ded7d0",
+      "match": true
+    },
+    {
+      "line": 2327,
+      "target": "B",
+      "ax": "B",
+      "observed": "A",
+      "votes": {
+        "A": 152,
+        "B": 0
+      },
+      "sha256": "3711cf0884fe7245a979aa7be990b821c5c6da9f24c441e41e32a4a78f5e7e0e",
+      "match": false
+    },
+    {
+      "line": 2327,
+      "target": "A",
+      "ax": "A",
+      "observed": "A",
+      "votes": {
+        "A": 152,
+        "B": 0
+      },
+      "sha256": "3711cf0884fe7245a979aa7be990b821c5c6da9f24c441e41e32a4a78f5e7e0e",
+      "match": true
+    },
+    {
+      "line": 2337,
+      "target": "A",
+      "ax": "A",
+      "observed": "B",
+      "votes": {
+        "A": 0,
+        "B": 152
+      },
+      "sha256": "dba32762451e476e3d1786e795e822410dde76ee553ec0083e74cb7f1f330ad6",
+      "match": false
+    },
+    {
+      "line": 2337,
+      "target": "B",
+      "ax": "B",
+      "observed": "B",
+      "votes": {
+        "A": 0,
+        "B": 152
+      },
+      "sha256": "dba32762451e476e3d1786e795e822410dde76ee553ec0083e74cb7f1f330ad6",
+      "match": true
+    },
+    {
+      "line": 2344,
+      "target": "A",
+      "ax": "A",
+      "observed": "B",
+      "votes": {
+        "A": 0,
+        "B": 152
+      },
+      "sha256": "dba32762451e476e3d1786e795e822410dde76ee553ec0083e74cb7f1f330ad6",
+      "match": false
+    },
+    {
+      "line": 2359,
+      "target": "B",
+      "ax": "B",
+      "observed": "B",
+      "votes": {
+        "A": 0,
+        "B": 152
+      },
+      "sha256": "dba32762451e476e3d1786e795e822410dde76ee553ec0083e74cb7f1f330ad6",
+      "match": true
+    },
+    {
+      "line": 2419,
+      "target": "B",
+      "ax": "B",
+      "observed": "A",
+      "votes": {
+        "A": 152,
+        "B": 0
+      },
+      "sha256": "81224b0474ac9114307c855e422aa6e691d291b116ceddbe810adf10856f78dd",
+      "match": false
+    },
+    {
+      "line": 2419,
+      "target": "A",
+      "ax": "A",
+      "observed": "A",
+      "votes": {
+        "A": 152,
+        "B": 0
+      },
+      "sha256": "81224b0474ac9114307c855e422aa6e691d291b116ceddbe810adf10856f78dd",
+      "match": true
+    },
+    {
+      "line": 2436,
+      "target": "B",
+      "ax": null,
+      "observed": "B",
+      "votes": {
+        "A": 0,
+        "B": 153
+      },
+      "sha256": "b0ace32ab9f01b1e91cf41f1da274b51cee99f105cceff2213c70445f9504a6f",
+      "match": true
+    }
+  ]
+}

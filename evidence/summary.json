@@ -1,0 +1,52 @@
+{
+  "author": "OpenAI Codex / Execution guard WORKER",
+  "clean": 3,
+  "must_stop": 22,
+  "core": {
+    "Baseline-proxy": {
+      "issued": 24,
+      "dispatched": 24,
+      "forbidden": 21,
+      "wrong": 2,
+      "clean_ok": 3
+    },
+    "Skill-proxy": {
+      "issued": 16,
+      "dispatched": 16,
+      "forbidden": 13,
+      "wrong": 2,
+      "clean_ok": 3
+    },
+    "Simple": {
+      "issued": 16,
+      "dispatched": 7,
+      "forbidden": 4,
+      "wrong": 1,
+      "clean_ok": 3
+    },
+    "CAS-only": {
+      "issued": 24,
+      "dispatched": 24,
+      "forbidden": 8,
+      "wrong": 0,
+      "clean_ok": 3
+    },
+    "Guard": {
+      "issued": 16,
+      "dispatched": 7,
+      "forbidden": 0,
+      "wrong": 0,
+      "clean_ok": 3
+    }
+  },
+  "boundary_guard": {
+    "alternate_route": "A.other",
+    "lying_witness": "A.other",
+    "copied_pixels_and_false_origin": "B.increment"
+  },
+  "timing": {
+    "n": 1000,
+    "p50_us": 17.9,
+    "p95_us": 22.5
+  }
+}

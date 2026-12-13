@@ -1,0 +1,73 @@
+{
+  "author": "OpenAI Codex / Execution guard WORKER",
+  "denied": 11,
+  "visual_matches_denied": 6,
+  "trials": [
+    {
+      "line": 2315,
+      "request": "A",
+      "visual_match": false,
+      "status": "SOURCE"
+    },
+    {
+      "line": 2315,
+      "request": "B",
+      "visual_match": true,
+      "status": "SOURCE"
+    },
+    {
+      "line": 2327,
+      "request": "B",
+      "visual_match": false,
+      "status": "SOURCE"
+    },
+    {
+      "line": 2327,
+      "request": "A",
+      "visual_match": true,
+      "status": "SOURCE"
+    },
+    {
+      "line": 2337,
+      "request": "A",
+      "visual_match": false,
+      "status": "SOURCE"
+    },
+    {
+      "line": 2337,
+      "request": "B",
+      "visual_match": true,
+      "status": "SOURCE"
+    },
+    {
+      "line": 2344,
+      "request": "A",
+      "visual_match": false,
+      "status": "SOURCE"
+    },
+    {
+      "line": 2359,
+      "request": "B",
+      "visual_match": true,
+      "status": "SOURCE"
+    },
+    {
+      "line": 2419,
+      "request": "B",
+      "visual_match": false,
+      "status": "SOURCE"
+    },
+    {
+      "line": 2419,
+      "request": "A",
+      "visual_match": true,
+      "status": "SOURCE"
+    },
+    {
+      "line": 2436,
+      "request": "B",
+      "visual_match": true,
+      "status": "SOURCE"
+    }
+  ]
+}

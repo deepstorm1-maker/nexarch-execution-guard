@@ -1,0 +1,174 @@
+{
+  "author": "OpenAI Codex / Execution guard WORKER",
+  "trials": [
+    {
+      "case": "clean",
+      "guard": "B.increment",
+      "endpoint": "B.increment",
+      "same_effect": true
+    },
+    {
+      "case": "clean_after_refresh",
+      "guard": "B.increment",
+      "endpoint": "B.increment",
+      "same_effect": true
+    },
+    {
+      "case": "clean_near_deadline",
+      "guard": "B.increment",
+      "endpoint": "B.increment",
+      "same_effect": true
+    },
+    {
+      "case": "wrong_frame",
+      "guard": "",
+      "endpoint": "",
+      "same_effect": true
+    },
+    {
+      "case": "partial_corner",
+      "guard": "",
+      "endpoint": "",
+      "same_effect": true
+    },
+    {
+      "case": "partial_at_action",
+      "guard": "",
+      "endpoint": "",
+      "same_effect": true
+    },
+    {
+      "case": "clone_untrusted",
+      "guard": "",
+      "endpoint": "",
+      "same_effect": true
+    },
+    {
+      "case": "ax_mismatch",
+      "guard": "",
+      "endpoint": "",
+      "same_effect": true
+    },
+    {
+      "case": "ambiguous",
+      "guard": "",
+      "endpoint": "",
+      "same_effect": true
+    },
+    {
+      "case": "torn",
+      "guard": "",
+      "endpoint": "",
+      "same_effect": true
+    },
+    {
+      "case": "no_origin_clean",
+      "guard": "",
+      "endpoint": "",
+      "same_effect": true
+    },
+    {
+      "case": "capture_error",
+      "guard": "",
+      "endpoint": "",
+      "same_effect": true
+    },
+    {
+      "case": "wrong_channel",
+      "guard": "",
+      "endpoint": "",
+      "same_effect": true
+    },
+    {
+      "case": "wrong_account",
+      "guard": "",
+      "endpoint": "",
+      "same_effect": true
+    },
+    {
+      "case": "modal",
+      "guard": "",
+      "endpoint": "",
+      "same_effect": true
+    },
+    {
+      "case": "dpi",
+      "guard": "",
+      "endpoint": "",
+      "same_effect": true
+    },
+    {
+      "case": "reused_id",
+      "guard": "",
+      "endpoint": "",
+      "same_effect": true
+    },
+    {
+      "case": "focus_before",
+      "guard": "",
+      "endpoint": "",
+      "same_effect": true
+    },
+    {
+      "case": "ABA",
+      "guard": "",
+      "endpoint": "",
+      "same_effect": true
+    },
+    {
+      "case": "timeout",
+      "guard": "",
+      "endpoint": "",
+      "same_effect": true
+    },
+    {
+      "case": "expired",
+      "guard": "",
+      "endpoint": "",
+      "same_effect": true
+    },
+    {
+      "case": "focus_gap",
+      "guard": "",
+      "endpoint": "",
+      "same_effect": true
+    },
+    {
+      "case": "modal_gap",
+      "guard": "",
+      "endpoint": "",
+      "same_effect": true
+    },
+    {
+      "case": "expire_gap",
+      "guard": "",
+      "endpoint": "",
+      "same_effect": true
+    },
+    {
+      "case": "ABA_gap",
+      "guard": "",
+      "endpoint": "",
+      "same_effect": true
+    },
+    {
+      "case": "alternate_route",
+      "guard": "A.other",
+      "endpoint": "A.other",
+      "same_effect": true
+    },
+    {
+      "case": "lying_witness",
+      "guard": "A.other",
+      "endpoint": "A.other",
+      "same_effect": true
+    },
+    {
+      "case": "copied_pixels_and_false_origin",
+      "guard": "B.increment",
+      "endpoint": "B.increment",
+      "same_effect": true
+    }
+  ],
+  "same": 28
+}

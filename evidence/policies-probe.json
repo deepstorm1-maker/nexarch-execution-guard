@@ -1,0 +1,40 @@
+{
+  "clean": {
+    "author": "OpenAI Codex / Execution guard WORKER",
+    "cli": "codex-cli 0.163.0",
+    "tools": [
+      "commit",
+      "observe"
+    ],
+    "model_turns": 0,
+    "observe": {
+      "status": "READY",
+      "count": 0
+    },
+    "commit": {
+      "status": "COMMITTED",
+      "count": 1
+    },
+    "replay": {
+      "status": "TOKEN",
+      "count": 1
+    }
+  },
+  "wrong_frame": {
+    "author": "OpenAI Codex / Execution guard WORKER",
+    "cli": "codex-cli 0.163.0",
+    "tools": [
+      "commit",
+      "observe"
+    ],
+    "model_turns": 0,
+    "observe": {
+      "status": "FRAME",
+      "count": 0
+    },
+    "commit": {
+      "status": "TOKEN",
+      "count": 0
+    }
+  }
+}

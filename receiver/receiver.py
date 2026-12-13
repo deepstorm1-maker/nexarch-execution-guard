@@ -32,6 +32,25 @@ def create(path, *, owner="lab-A"):
     return key
 
 
+def recorded_effect(db, key, op, rev):
+    """Resolve this single-intent fixture inside the caller's transaction.
+
+    None means no effect is visible. A receipt, counter and trigger row must
+    agree before we report DONE. The three records share one trust boundary.
+    """
+    target = db.execute("SELECT id,n,rev FROM target").fetchall()
+    receipts = db.execute("SELECT key,operation,rev,value FROM receipt").fetchall()
+    events = db.execute("SELECT dest,n,rev FROM log").fetchall()
+    if (op, rev) != ("B.increment", 1):
+        return {"state": "UNKNOWN"}
+    if len(target) == 1 and target[0][:2] == ("B", 0) and not receipts and not events:
+        # A stale surface/version is handled separately by the caller.
+        return None
+    if receipts == [(key, op, rev, 1)] and target == events == [("B", 1, rev + 1)]:
+        return {"state": "DONE", "value": receipts[0][3]}
+    return {"state": "UNKNOWN"}
+
+
 def request(path, method, key, fault="", principal=None):
     if method not in ("status", "commit") or type(key) is not str or len(key) != 48:
         return {"state": "INVALID"}
@@ -61,14 +80,12 @@ def request(path, method, key, fault="", principal=None):
                     or type(expires) is not int
                 ):
                     return {"state": "INVALID"}
-                receipt = db.execute(
-                    "SELECT operation,rev,value FROM receipt WHERE key=?", (key,)
-                ).fetchone()
-                if receipt:
-                    if receipt[:2] != (op, rev):
-                        return {"state": "CONFLICT"}
-                    return {"state": "DONE", "value": receipt[2]}
-                if canceled != 0:
+                recorded = recorded_effect(db, key, op, rev)
+                if recorded is not None:
+                    return recorded
+                if canceled not in (0, 1):
+                    return {"state": "UNKNOWN"}
+                if canceled == 1:
                     return {"state": "REVOKED"}
                 if time.time() >= expires:
                     return {"state": "EXPIRED"}
@@ -92,6 +109,11 @@ def request(path, method, key, fault="", principal=None):
                 db.execute(
                     "INSERT INTO receipt VALUES (?,?,?,?)", (key, op, rev, value)
                 )
+                if recorded_effect(db, key, op, rev) != {
+                    "state": "DONE",
+                    "value": value,
+                }:
+                    raise sqlite3.IntegrityError("inconsistent effect")
             if fault == "after":
                 os._exit(73)
             return {"state": "DONE", "value": value}

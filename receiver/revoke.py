@@ -4,6 +4,8 @@
 import sqlite3
 from contextlib import closing
 
+from receiver import recorded_effect
+
 
 def revoke(path, key, *, timeout=1.0, before_commit=None):
     """Only the lab owner calls this. before_commit is a test barrier."""
@@ -16,15 +18,15 @@ def revoke(path, key, *, timeout=1.0, before_commit=None):
             with db:
                 db.execute("BEGIN IMMEDIATE")
                 row = db.execute(
-                    """SELECT i.canceled,i.operation,i.rev,r.operation,r.rev
-                                  FROM intent i LEFT JOIN receipt r ON r.key=i.key
-                                  WHERE i.key=? AND i.owner='lab-A'""",
+                    """SELECT canceled,operation,rev FROM intent
+                       WHERE key=? AND owner='lab-A'""",
                     (key,),
                 ).fetchone()
                 if not row or row[1] != "B.increment":
                     return "UNKNOWN"
-                if row[3] is not None:
-                    return "DONE" if row[1:3] == row[3:] else "UNKNOWN"
+                recorded = recorded_effect(db, key, row[1], row[2])
+                if recorded is not None:
+                    return recorded["state"]
                 if row[0] == 0:
                     if (
                         db.execute(

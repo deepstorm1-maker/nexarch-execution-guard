@@ -14,9 +14,60 @@ from threading import Thread
 from receiver import create
 
 
-def check(ok):
+def check(ok, label="Experiment gate failed"):
     if not ok:
-        raise RuntimeError("Experiment gate failed")
+        raise RuntimeError(label)
+
+
+def decode(text):
+    def unique(pairs):
+        fields = dict(pairs)
+        check(len(fields) == len(pairs), "Duplicate response field")
+        return fields
+
+    return json.loads(text, object_pairs_hook=unique)
+
+
+def verify_done(path, key, value):
+    """Independent read of the one-shot fixture, without receiver decision code."""
+    check(type(value) is int and value == 1, "Invalid DONE value")
+    with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
+        db.execute("BEGIN")
+        intent = db.execute("SELECT key,operation,rev FROM intent").fetchall()
+        check(intent == [(key, "B.increment", 1)], "Intent mismatch")
+        receipt = db.execute("SELECT key,operation,rev,value FROM receipt").fetchall()
+        check(receipt == [(key, "B.increment", 1, value)], "Receipt mismatch")
+        target = db.execute("SELECT id,n,rev FROM target").fetchall()
+        events = db.execute("SELECT dest,n,rev FROM log").fetchall()
+        check(target == events == [("B", value, 2)], "Effect mismatch")
+
+
+def checked_reply(msg, expected_id, path, key):
+    """Validate the exact tools/call reply emitted by this lab's stdio server."""
+    check(msg.get("jsonrpc") == "2.0", "Invalid JSON-RPC version")
+    check(type(msg.get("id")) is int and msg["id"] == expected_id, "Reply ID mismatch")
+    if "error" in msg:
+        check("result" not in msg, "Ambiguous JSON-RPC reply")
+        check(type(msg["error"]["code"]) is int, "Invalid JSON-RPC error code")
+        return msg["error"]["code"]
+    result = msg["result"]
+    check(set(result) == {"content", "isError"}, "Invalid result fields")
+    content = result["content"]
+    check(type(content) is list and len(content) == 1, "Invalid content count")
+    item = content[0]
+    check(set(item) == {"type", "text"} and item["type"] == "text", "Invalid content")
+    payload = decode(item["text"])
+    state = payload["state"]
+    check(type(state) is str and state != "NO_REPLY", "Invalid tool state")
+    check(
+        result["isError"] is (state not in ("DONE", "PENDING")), "Inconsistent isError"
+    )
+    if state == "DONE":
+        check(set(payload) == {"state", "value"}, "Invalid DONE fields")
+        verify_done(path, key, payload["value"])
+    else:
+        check(set(payload) == {"state"}, "Unexpected result fields")
+    return state
 
 
 def read(path):
@@ -52,7 +103,7 @@ def session(path, fault="", principal="lab-A"):
 
     def reader():
         for line in p.stdout:
-            q.put(json.loads(line))
+            q.put(line)
         q.put(None)
 
     Thread(target=reader, daemon=True).start()
@@ -71,7 +122,7 @@ def session(path, fault="", principal="lab-A"):
             capabilities={},
             protocolVersion="2025-11-25",
         )
-        check(q.get(timeout=8)["id"] == 1)
+        check(decode(q.get(timeout=8))["id"] == 1)
         send(None, "notifications/initialized")
         ids = iter(range(2, 200))
 
@@ -80,14 +131,11 @@ def session(path, fault="", principal="lab-A"):
             send(i, "tools/call", name=method, arguments=dict(key=key, **extra))
 
             def receive():
-                msg = q.get(timeout=8)
-                if msg is None:
+                line = q.get(timeout=8)
+                if line is None:
                     check(p.wait(timeout=5) == 73)
                     return "NO_REPLY"
-                check(msg["id"] == i)
-                if "error" in msg:
-                    return msg["error"]["code"]
-                return json.loads(msg["result"]["content"][0]["text"])["state"]
+                return checked_reply(decode(line), i, path, key)
 
             return receive() if wait else receive
 
